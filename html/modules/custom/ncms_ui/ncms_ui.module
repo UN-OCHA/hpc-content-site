@@ -37,6 +37,7 @@ use Drupal\ncms_ui\Entity\Media\MediaBase;
 use Drupal\ncms_ui\Entity\Media\Video;
 use Drupal\ncms_ui\Entity\Taxonomy\ContentSpace;
 use Drupal\ncms_ui\Form\ContentSpaceSelectForm;
+use Drupal\ncms_ui\Plugin\Validation\Constraint\ImageUploadDimensionsConstraint;
 use Drupal\node\NodeInterface;
 use Drupal\paragraphs\Entity\Paragraph;
 use Drupal\user\Entity\User;
@@ -382,6 +383,77 @@ function ncms_ui_preprocess_layout_paragraphs_builder_controls(array &$variables
   // Move the publish toggle to the right of the edit control.
   if (!empty($variables['controls']['publish_toggle'])) {
     $variables['controls']['publish_toggle']['#weight'] = $variables['controls']['edit_link']['#weight'] + 1;
+  }
+}
+
+/**
+ * Implements hook_field_widget_single_element_form_alter().
+ */
+function ncms_ui_field_widget_single_element_form_alter(array &$element, FormStateInterface $form_state, array $context): void {
+  if ($context['items']->getFieldDefinition()->getType() !== 'image' || !isset($element['#upload_validators']['FileImageDimensions'])) {
+    return;
+  }
+
+  // Check a hard input limit before attempting the field's configured resize,
+  // so large originals cannot exhaust ImageMagick's pixel cache during upload.
+  $element['#upload_validators']['ImageUploadDimensions'] = $element['#upload_validators']['FileImageDimensions'];
+  $element['#upload_validators']['ImageUploadDimensions']['resizeDimensions'] = $element['#upload_validators']['FileImageDimensions']['maxDimensions'];
+  $element['#upload_validators']['ImageUploadDimensions']['maxDimensions'] = ImageUploadDimensionsConstraint::MAX_UPLOAD_DIMENSIONS;
+  unset($element['#upload_validators']['FileImageDimensions']);
+}
+
+/**
+ * Implements hook_form_FORM_ID_alter().
+ */
+function ncms_ui_form_media_library_add_form_upload_alter(array &$form, FormStateInterface $form_state): void {
+  if (!isset($form['container']['upload'])) {
+    return;
+  }
+  $state = $form_state->get('media_library_state');
+  $media_type = \Drupal::entityTypeManager()->getStorage('media_type')->load($state->getSelectedTypeId());
+  $field = $media_type->getSource()->getSourceFieldDefinition($media_type);
+  if ($field->getType() !== 'image') {
+    return;
+  }
+
+  // The media library builds its upload element without an image field widget,
+  // so its initial upload needs the same checks before it creates any previews.
+  $upload = &$form['container']['upload'];
+  $upload['#upload_validators']['ImageUploadDimensions'] = [
+    'maxDimensions' => ImageUploadDimensionsConstraint::MAX_UPLOAD_DIMENSIONS,
+    'minDimensions' => $field->getSetting('min_resolution'),
+    'resizeDimensions' => $field->getSetting('max_resolution'),
+  ];
+  $help = [
+    '#theme' => 'file_upload_help',
+    '#upload_validators' => $upload['#upload_validators'],
+    '#cardinality' => $upload['#cardinality'],
+  ];
+  $upload['#description'] = \Drupal::service('renderer')->renderInIsolation($help);
+}
+
+/**
+ * Implements hook_preprocess_file_upload_help().
+ */
+function ncms_ui_preprocess_file_upload_help(array &$variables): void {
+  $dimensions = $variables['upload_validators']['ImageUploadDimensions'] ?? NULL;
+  if (!$dimensions) {
+    return;
+  }
+  if ($dimensions['minDimensions']) {
+    $variables['descriptions'][] = t('Images must be larger than <strong>@min</strong> pixels.', ['@min' => $dimensions['minDimensions']]);
+  }
+  if ($dimensions['maxDimensions']) {
+    [$width, $height] = explode('x', $dimensions['maxDimensions']);
+    $variables['descriptions'][] = t('Images must be no wider than <strong>@width</strong> pixels and no taller than <strong>@height</strong> pixels.', [
+      '@width' => $width,
+      '@height' => $height,
+    ]);
+  }
+  if (!empty($dimensions['resizeDimensions']) && $dimensions['resizeDimensions'] !== $dimensions['maxDimensions']) {
+    $variables['descriptions'][] = t('Accepted images larger than <strong>@dimensions</strong> pixels will be resized, preserving their aspect ratio.', [
+      '@dimensions' => $dimensions['resizeDimensions'],
+    ]);
   }
 }
 

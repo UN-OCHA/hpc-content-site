@@ -42,6 +42,10 @@ abstract class ContentTestBaseJavascript extends WebDriverTestBase {
   protected function setup(): void {
     parent::setUp();
 
+    // The profile's admin theme overrides $defaultTheme on editor routes.
+    $this->container->get('theme_installer')->install(['claro']);
+    $this->config('system.theme')->set('admin', 'claro')->save();
+
     $this->setupContentSpaceStructure();
     $this->addContentSpaceFieldToBundle('article');
     $this->addTagsToBundle('article');

@@ -1,0 +1,7 @@
+services:
+  gho_general.admin_translator:
+    class: Drupal\gho_general\StringTranslation\GhoAdminTranslator
+    arguments: ['@router.admin_context']
+    tags:
+      # Use the translator chain so core and locale retain their manager setup.
+      - { name: string_translator, priority: 1000 }

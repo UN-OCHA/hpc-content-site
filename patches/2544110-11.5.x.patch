@@ -1,5 +1,5 @@
 diff --git a/core/lib/Drupal/Component/Utility/Xss.php b/core/lib/Drupal/Component/Utility/Xss.php
-index f84299f..1ebc169 100644
+index e2fec74..4432bf2 100644
 --- a/core/lib/Drupal/Component/Utility/Xss.php
 +++ b/core/lib/Drupal/Component/Utility/Xss.php
 @@ -2,7 +2,7 @@
@@ -66,7 +66,7 @@ index f84299f..1ebc169 100644
  
      while (strlen($attributes) != 0) {
        // Was the last operation successful?
-@@ -308,18 +349,16 @@ class Xss {
+@@ -310,17 +351,16 @@ class Xss {
              // starting with "javascript:"). However, for some non-URI
              // attributes performing this filtering causes valid and safe data
              // to be mangled. We prevent this by skipping protocol filtering on
@@ -81,18 +81,18 @@ index f84299f..1ebc169 100644
 -              'property',
 -              'class',
 -              'datetime',
--            ]);
+-            ], TRUE);
 +            $skip_protocol_filtering = str_starts_with($attribute_name, 'data-') ||
 +              str_starts_with($attribute_name, 'ng-') ||
-+              in_array($attribute_name, static::$safeAttributes);
- 
++              in_array($attribute_name, static::$safeAttributes, TRUE);
++
 +            // There are also certain attributes that we want to make sure we
 +            // filter no matter what.
-+            $enforce_protocol_filtering = in_array($attribute_name, static::$unSafeAttributes);
++            $enforce_protocol_filtering = in_array($attribute_name, static::$unSafeAttributes, TRUE);
+ 
              $working = $mode = 1;
              $attributes = preg_replace('/^[-a-zA-Z][-a-zA-Z0-9]*/', '', $attributes);
-           }
-@@ -351,7 +390,12 @@ class Xss {
+@@ -353,7 +393,12 @@ class Xss {
            $working = 1;
            // Attribute value, a URL after href= for instance.
            if (preg_match('/^"([^"]*)"(\s+|$)/', $attributes, $match)) {
@@ -106,7 +106,7 @@ index f84299f..1ebc169 100644
  
              if (!$skip) {
                $attributes_array[] = "$attribute_name=\"$value\"";
-@@ -361,7 +405,12 @@ class Xss {
+@@ -363,7 +408,12 @@ class Xss {
            }
  
            if (preg_match("/^'([^']*)'(\s+|$)/", $attributes, $match)) {
@@ -120,7 +120,7 @@ index f84299f..1ebc169 100644
  
              if (!$skip) {
                $attributes_array[] = "$attribute_name='$value'";
-@@ -371,7 +420,12 @@ class Xss {
+@@ -373,7 +423,12 @@ class Xss {
            }
  
            if (preg_match("%^([^\s\"']+)(\s+|$)%", $attributes, $match)) {
@@ -134,7 +134,7 @@ index f84299f..1ebc169 100644
  
              if (!$skip) {
                $attributes_array[] = "$attribute_name=\"$value\"";
-@@ -420,6 +474,33 @@ class Xss {
+@@ -422,6 +477,33 @@ class Xss {
      return !isset($html_tags[strtolower($elem)]);
    }
  
@@ -169,7 +169,7 @@ index f84299f..1ebc169 100644
     * Gets the list of HTML tags allowed by Xss::filterAdmin().
     *
 diff --git a/core/tests/Drupal/Tests/Component/Utility/XssTest.php b/core/tests/Drupal/Tests/Component/Utility/XssTest.php
-index 61fe360..605dffe 100644
+index 6b1ed59..d19bc4a 100644
 --- a/core/tests/Drupal/Tests/Component/Utility/XssTest.php
 +++ b/core/tests/Drupal/Tests/Component/Utility/XssTest.php
 @@ -13,9 +13,9 @@ use PHPUnit\Framework\Attributes\Group;
@@ -184,7 +184,7 @@ index 61fe360..605dffe 100644
  /**
   * XSS Filtering tests.
   *
-@@ -519,6 +519,34 @@ class XssTest extends TestCase {
+@@ -545,6 +545,34 @@ class XssTest extends TestCase {
          'Link tag with rel attribute',
          ['a'],
        ],
@@ -219,7 +219,7 @@ index 61fe360..605dffe 100644
        [
          '<span property="dc:subject">Drupal 8: The best release ever.</span>',
          '<span property="dc:subject">Drupal 8: The best release ever.</span>',
-@@ -582,6 +610,85 @@ class XssTest extends TestCase {
+@@ -608,6 +636,85 @@ class XssTest extends TestCase {
          'Time with datetime attribute',
          ['time'],
        ],

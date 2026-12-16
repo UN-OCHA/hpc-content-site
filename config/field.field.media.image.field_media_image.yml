@@ -36,7 +36,7 @@ settings:
   handler_settings: {  }
   file_directory: images
   file_extensions: 'png gif jpg jpeg'
-  max_filesize: ''
+  max_filesize: '5 MB'
   max_resolution: 2800x2800
   min_resolution: ''
   alt_field: true

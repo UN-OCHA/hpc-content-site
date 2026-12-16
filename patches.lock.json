@@ -1,12 +1,12 @@
 {
-    "_hash": "07c7551ac70b8d73a3fa45dc6216e00632a9665c35dc18343bfdffb6bfb0cf92",
+    "_hash": "b0680f2a4d9ff0eb6d91f611b7a8b58439ff42ad6a2a7b40c5bc6ba1e4cfced7",
     "patches": {
         "drupal/core": [
             {
                 "package": "drupal/core",
                 "description": "Issue #2544110: XSS attribute filtering is inconsistent and strips valid attributes",
-                "url": "./patches/2544110-11.4.x.patch",
-                "sha256": "9ef3bf983967268b7ad4bfb9d661e0fcc2736fea06b3f270db73c6a8d3fdfea3",
+                "url": "./patches/2544110-11.5.x.patch",
+                "sha256": "0fb4a16bc7863a833ef57f3cf54b75b286819f45f979f5ac9b357a93a81f922c",
                 "depth": 2,
                 "extra": {
                     "provenance": "patches-file:composer.patches.json"
@@ -15,8 +15,8 @@
             {
                 "package": "drupal/core",
                 "description": "Issue #2546212: Entity view/form mode formatter/widget settings have no translation UI",
-                "url": "./patches/2546212-11.4.x.patch",
-                "sha256": "094162215049e2ea6587218e891976f4eb0dfa005c9b7f202ae06644106afab3",
+                "url": "./patches/2546212-11.5.x.patch",
+                "sha256": "2aa4b845faf14abfb3f4cd70ec368fe6939f164f26f707001199f293fcb08ade",
                 "depth": 2,
                 "extra": {
                     "provenance": "patches-file:composer.patches.json"

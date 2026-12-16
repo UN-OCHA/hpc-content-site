@@ -7,10 +7,13 @@ Humanitarian Overview site.
 Language
 --------
 
-This module provides a custom [Translation manager](src/StringTranslation/GhoTranslationManager.php) to
+This module provides an [admin translator](src/StringTranslation/GhoAdminTranslator.php) to
 disable string translations on admin pages to keep the admin interface in the
-site's default language (English) to ease proiding editorial help and defining
+site's default language (English) to ease providing editorial help and defining
 guidelines.
+
+The translator runs before locale lookup in Drupal's translator chain, preserving
+core and locale translation-manager initialization and frontend translations.
 
 It also alters the rendering of the admin toolbar and contextual links to ensure
 they also always use the site's default language.

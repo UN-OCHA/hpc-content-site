@@ -4,12 +4,12 @@ namespace Drupal\Tests\ncms_ui\FunctionalJavascript;
 
 use Drupal\ncms_ui\Entity\ContentInterface;
 use Drupal\node\NodeInterface;
+use PHPUnit\Framework\Attributes\Group;
 
 /**
  * Tests the revision comparison modal.
- *
- * @group ncms_ui
  */
+#[Group('ncms_ui')]
 class ContentVersionModalTest extends ContentTestBaseJavascript {
 
   /**
@@ -41,6 +41,16 @@ class ContentVersionModalTest extends ContentTestBaseJavascript {
     $assert_session->elementTextContains('css', '.ui-dialog-title', 'Changes to Article with revisions');
     $iframe = $assert_session->elementExists('css', '#drupal-modal iframe#node-preview');
     $this->assertStringContainsString('/node/' . $node->id() . '/revisions/view/', $iframe->getAttribute('src'));
+
+    // Finish the iframe response before teardown removes its test database.
+    $this->assertJsCondition(<<<'JS'
+      (() => {
+        const frameDocument = document.querySelector('#node-preview')?.contentDocument;
+        return frameDocument?.readyState === 'complete'
+          && frameDocument.body.textContent.includes('Updated body');
+      })()
+      JS);
+
     $assert_session->addressEquals($versions_url);
   }
 

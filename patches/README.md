@@ -7,6 +7,17 @@ Patches for the Drupal core, libraries, modules and themes.
 Drupal core patches
 -------------------
 
+The active core patches are rebased for Drupal 11.5:
+
+- `2544110-11.5.x.patch`: preserves non-URI HTML attributes while retaining
+  core's strict attribute checks and XSS regression tests.
+- `2546212-11.5.x.patch`: adds translation UI for entity display settings;
+  its functional test follows the Drupal 11.5 module list and imports.
+
+After changing a patch, run `fin composer patches-relock` and reinstall the
+affected package so Composer applies the patch to a clean copy. A no-op
+`composer update` does not retry a patch that failed on an earlier installation.
+
 ###  Core - core/lib/Drupal/Component/Utility/Xss.php
 
 - `core--drupal--xss-prevent-protocol-stripping-on-datetime-attribute.patch`

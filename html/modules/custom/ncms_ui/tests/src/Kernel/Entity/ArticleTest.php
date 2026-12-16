@@ -28,6 +28,7 @@ class ArticleTest extends KernelTestBase {
   protected static $modules = [
     'system',
     'field',
+    'filter',
     'user',
     'node',
     'taxonomy',
@@ -58,6 +59,7 @@ class ArticleTest extends KernelTestBase {
     $this->installConfig(['replicate_ui']);
     $this->installConfig([
       'field',
+      'filter',
       'system',
       'node',
       'taxonomy',

@@ -44,10 +44,12 @@ abstract class ContentTestBase extends BrowserTestBase {
   protected function setup(): void {
     parent::setUp();
 
-    // Create the content structure. The article content type is already
-    // provided by the standard install profile, but we still need to create
-    // the document type, the content spaces and some additional fields, e.g.
-    // paragraphs.
+    // Keep editor markup independent of the profile's default admin theme.
+    $this->container->get('theme_installer')->install(['claro']);
+    $this->config('system.theme')->set('admin', 'claro')->save();
+
+    // The test helper module provides the article bundle and body field.
+    // Add the document structure, content spaces and their reference fields.
     $this->setupDocumentStructure();
     $this->setupContentSpaceStructure();
     $this->addContentSpaceFieldToBundle('article');

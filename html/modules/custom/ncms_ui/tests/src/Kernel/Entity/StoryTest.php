@@ -18,6 +18,7 @@ class StoryTest extends KernelTestBase {
    */
   protected static $modules = [
     'field',
+    'filter',
     'user',
     'node',
     'text',
@@ -34,7 +35,7 @@ class StoryTest extends KernelTestBase {
     parent::setUp();
 
     $this->installEntitySchema('node');
-    $this->installConfig(['field', 'system', 'node']);
+    $this->installConfig(['field', 'filter', 'system', 'node']);
   }
 
   /**

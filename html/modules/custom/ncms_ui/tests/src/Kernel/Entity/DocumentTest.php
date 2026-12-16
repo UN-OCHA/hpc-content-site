@@ -28,6 +28,7 @@ class DocumentTest extends KernelTestBase {
   protected static $modules = [
     'system',
     'field',
+    'filter',
     'file',
     'text',
     'user',
@@ -55,6 +56,7 @@ class DocumentTest extends KernelTestBase {
     $this->installConfig([
       'system',
       'field',
+      'filter',
       'file',
       'user',
       'node',

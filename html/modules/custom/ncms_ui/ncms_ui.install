@@ -169,3 +169,15 @@ function ncms_ui_update_9009() {
   $entities = $storage->loadMultiple();
   $storage->delete($entities);
 }
+
+/**
+ * Correct the computed tags formatter before core recalculates dependencies.
+ */
+function ncms_ui_update_9010(): void {
+  // Core's text post-update saves every view display before config import.
+  // Repair active config first to avoid instantiating the obsolete formatter.
+  $config = \Drupal::configFactory()->getEditable('core.entity_view_display.taxonomy_term.content_space.default');
+  if ($config->get('content.field_computed_tags.type') === 'text') {
+    $config->set('content.field_computed_tags.type', 'computed_string')->save(TRUE);
+  }
+}

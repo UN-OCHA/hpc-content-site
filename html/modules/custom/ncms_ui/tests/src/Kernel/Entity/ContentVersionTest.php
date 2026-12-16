@@ -26,6 +26,7 @@ class ContentVersionTest extends KernelTestBase {
   protected static $modules = [
     'system',
     'field',
+    'filter',
     'user',
     'node',
     'taxonomy',
@@ -56,6 +57,7 @@ class ContentVersionTest extends KernelTestBase {
     $this->installConfig(['replicate_ui']);
     $this->installConfig([
       'field',
+      'filter',
       'system',
       'node',
       'taxonomy',

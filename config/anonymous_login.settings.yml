@@ -10,3 +10,4 @@ paths:
   - ~json/health-check-results
 login_path: /ncms/login
 message: ''
+validate_paths: false

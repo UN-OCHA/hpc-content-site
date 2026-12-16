@@ -98,6 +98,7 @@ module:
   replicate_ui: 0
   responsive_image: 0
   search: 0
+  search_user: 0
   seckit: 0
   social_api: 0
   social_auth: 0
@@ -111,6 +112,7 @@ module:
   taxonomy_max_depth: 0
   taxonomy_term_depth: 0
   text: 0
+  text_with_summary: 0
   token: 0
   toolbar: 0
   typed_data: 0

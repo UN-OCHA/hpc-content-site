@@ -24,6 +24,9 @@
     },
     "drupal/taxonomy_max_depth": {
       "Issue #3564063: PHP 8.4 compatibility": "./patches/taxonomy_max_depth-3564063-mr4.patch"
+    },
+    "unocha/common_design": {
+      "Declare Drupal before dropdown behaviors": "./patches/common_design-dropdown-drupal-dependency.patch"
     }
   }
 }

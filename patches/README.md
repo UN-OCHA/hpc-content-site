@@ -3,6 +3,15 @@ Patches
 
 Patches for the Drupal core, libraries, modules and themes.
 
+Drupal theme patches
+--------------------
+
+- `common_design-dropdown-drupal-dependency.patch`: declares `core/drupal` for
+  Common Design's dropdown behavior. The user menu and site menu inherit this
+  dependency through `common_design/cd-dropdown`. This fixes loading order on
+  Drupal 11.5 without relying on core script weights. Applies to Common Design
+  9.7.0; remove when the base theme declares the dependency itself.
+
 
 Drupal core patches
 -------------------

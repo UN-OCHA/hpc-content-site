@@ -1,0 +1,8 @@
+ncms_ui_asset_test.page:
+  path: '/ncms-asset-test/{scenario}'
+  defaults:
+    _controller: '\Drupal\ncms_ui_asset_test\Controller\AssetTestController::page'
+    _title: 'Frontend dependency fixture'
+  requirements:
+    _permission: 'administer site configuration'
+    scenario: 'gin|preview|tooltip|reload|dropdown|sub-article|interactive'

@@ -1,0 +1,11 @@
+diff --git a/common_design.libraries.yml b/common_design.libraries.yml
+--- a/common_design.libraries.yml
++++ b/common_design.libraries.yml
+@@ -61,6 +61,7 @@ cd-dropdown:
+   js:
+     libraries/cd-dropdown/cd-dropdown.js: {}
+   dependencies:
++    - core/drupal
+     - common_design/cd-polyfill
+ 
+ cd-menu:

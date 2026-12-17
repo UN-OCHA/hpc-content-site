@@ -2,6 +2,10 @@ node_preview:
   header: true
   js:
     js/node_preview.js: {}
+  dependencies:
+    - core/jquery
+    - core/drupal
+    - core/drupalSettings
 node_standalone:
   header: true
   css:
@@ -39,6 +43,10 @@ ncms_gin:
       css/frontend_styles.css: {}
   js:
     js/ncms_gin.js: {}
+  dependencies:
+    - core/jquery
+    - core/drupal
+    - core/drupalSettings
 entity_browser:
   js:
     js/entity_browser.js: {}
@@ -56,6 +64,9 @@ publication_actions:
 ajax_commands:
   js:
     js/ajax_commands.js: {}
+  dependencies:
+    - core/drupal
+    - core/drupal.ajax
 diff:
   css:
     component:
@@ -82,6 +93,7 @@ tooltip:
     component:
       css/tooltip.css: {}
   dependencies:
+    - core/jquery
     - core/drupal
     - core/drupalSettings
     - core/once

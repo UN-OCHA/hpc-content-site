@@ -55,6 +55,52 @@ class FrontendDependenciesTest extends WebDriverTestBase {
   }
 
   /**
+   * Tests iframe loading, repeated attachments and removal with aggregation.
+   */
+  public function testPreviewIframeLifecycle(): void {
+    $this->drupalGet('/ncms-asset-test/reload');
+    $original_title = $this->getSession()->evaluateScript('document.title');
+    $this->drupalGet('/ncms-asset-test/preview');
+    $this->assertAggregatedAssets();
+    $this->assertJsCondition('parseInt(document.querySelector("#node-preview").style.height, 10) >= 300');
+
+    // A navigating iframe can have a document without a documentElement.
+    $this->getSession()->executeScript(<<<'JS'
+      const iframe = document.querySelector('#node-preview');
+      const frameDocument = iframe.contentDocument;
+      const root = frameDocument.documentElement;
+      root.remove();
+      try {
+        Drupal.NcmsNodePreview.resize(jQuery(iframe));
+      } finally {
+        frameDocument.appendChild(root);
+      }
+      frameDocument.body.firstElementChild.style.height = '600px';
+      JS);
+    $this->assertJsCondition('parseInt(document.querySelector("#node-preview").style.height, 10) >= 600');
+
+    // Measure during load dispatch, before a later polling tick can resize it.
+    $this->getSession()->executeScript(<<<'JS'
+      const iframe = document.querySelector('#node-preview');
+      iframe.addEventListener('load', () => {
+        window.previewHeightOnLoad = parseInt(iframe.style.height, 10);
+      }, {once: true});
+      iframe.srcdoc = '<!doctype html><html><body><div style="height: 900px">Reloaded preview</div></body></html>';
+      JS);
+    $this->assertJsCondition('window.previewHeightOnLoad >= 900');
+
+    $this->getSession()->executeScript('Drupal.attachBehaviors(document);');
+    $this->assertJsCondition('document.title === "Dependency preview"');
+    $this->getSession()->executeScript(<<<'JS'
+      const iframe = document.querySelector('#node-preview');
+      Drupal.detachBehaviors(iframe.parentNode, drupalSettings, 'unload');
+      iframe.remove();
+      Drupal.NcmsNodePreview.resize(jQuery(iframe));
+      JS);
+    $this->assertSame($original_title, $this->getSession()->evaluateScript('document.title'));
+  }
+
+  /**
    * Tests tooltip events and positioning without incidental jQuery imports.
    */
   public function testAggregatedTooltip(): void {

@@ -1,6 +1,18 @@
 {
-    "_hash": "d3176c32179ecc19ba2a00ff35e2f967bf5a144f16f7b6773f4c5a98073927ad",
+    "_hash": "4c6486ce918a0fcc0024608efa99601068b85e606c63fd5cca001ef9a353f5c8",
     "patches": {
+        "drupal/bulk_update_fields": [
+            {
+                "package": "drupal/bulk_update_fields",
+                "description": "Issue #3577732 / MR !21: PHP 8.4 explicitly nullable parameters",
+                "url": "https://git.drupalcode.org/project/bulk_update_fields/-/commit/312233493c6209cb6c5e2218694250cbb8da1b5f.patch",
+                "sha256": "50c09703cbe91e2857c723d8c3551b574d5504453b430cb0c840ddae17726e26",
+                "depth": 1,
+                "extra": {
+                    "provenance": "patches-file:composer.patches.json"
+                }
+            }
+        ],
         "drupal/core": [
             {
                 "package": "drupal/core",

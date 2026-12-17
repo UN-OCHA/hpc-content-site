@@ -39,6 +39,17 @@ affected package so Composer applies the patch to a clean copy. A no-op
 Drupal module patches
 ---------------------
 
+### Bulk Update Fields
+
+- [Issue #3577732](https://www.drupal.org/project/bulk_update_fields/issues/3577732),
+  [MR !21](https://git.drupalcode.org/project/bulk_update_fields/-/merge_requests/21),
+  pinned to commit `312233493c6209cb6c5e2218694250cbb8da1b5f`.
+
+  The immutable commit patch URL is declared in `composer.patches.json`, with
+  its SHA-256 checksum recorded in `patches.lock.json`. It explicitly marks the
+  entity/account parameters nullable and skips null entities in bulk selections.
+  Applies to 2.0.0-alpha8; remove when an installed release includes the fix.
+
 ###  layout_paragraphs
 
 - `module--layout-paragraphs--display-proper-language-in-preview.patch`

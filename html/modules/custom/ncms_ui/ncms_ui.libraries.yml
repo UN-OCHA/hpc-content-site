@@ -6,6 +6,7 @@ node_preview:
     - core/jquery
     - core/drupal
     - core/drupalSettings
+    - core/once
 node_standalone:
   header: true
   css:

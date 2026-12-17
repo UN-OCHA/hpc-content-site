@@ -7214,16 +7214,16 @@
         },
         {
             "name": "guzzlehttp/guzzle",
-            "version": "7.19.0",
+            "version": "7.19.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/guzzle/guzzle.git",
-                "reference": "03a172fa651c5c99bddd36c9c75e9fc0bcd75324"
+                "reference": "b63861354193ae6b39c8fba17338076742d3d38e"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/guzzle/guzzle/zipball/03a172fa651c5c99bddd36c9c75e9fc0bcd75324",
-                "reference": "03a172fa651c5c99bddd36c9c75e9fc0bcd75324",
+                "url": "https://api.github.com/repos/guzzle/guzzle/zipball/b63861354193ae6b39c8fba17338076742d3d38e",
+                "reference": "b63861354193ae6b39c8fba17338076742d3d38e",
                 "shasum": ""
             },
             "require": {
@@ -7322,7 +7322,7 @@
             ],
             "support": {
                 "issues": "https://github.com/guzzle/guzzle/issues",
-                "source": "https://github.com/guzzle/guzzle/tree/7.19.0"
+                "source": "https://github.com/guzzle/guzzle/tree/7.19.1"
             },
             "funding": [
                 {
@@ -7338,8 +7338,8 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-12-15T23:25:19+00:00",
-            "published-time": "2026-12-15T23:25:55+00:00"
+            "time": "2026-12-17T00:46:39+00:00",
+            "published-time": "2026-12-17T00:47:48+00:00"
         },
         {
             "name": "guzzlehttp/promises",
@@ -13563,16 +13563,16 @@
         },
         {
             "name": "webonyx/graphql-php",
-            "version": "v15.53.0",
+            "version": "v15.53.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/webonyx/graphql-php.git",
-                "reference": "fa25d30c9509625ea62704456775d8efb3caf63d"
+                "reference": "653e63edb16174c29aa3fa9af3d55c6d284a96a9"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/webonyx/graphql-php/zipball/fa25d30c9509625ea62704456775d8efb3caf63d",
-                "reference": "fa25d30c9509625ea62704456775d8efb3caf63d",
+                "url": "https://api.github.com/repos/webonyx/graphql-php/zipball/653e63edb16174c29aa3fa9af3d55c6d284a96a9",
+                "reference": "653e63edb16174c29aa3fa9af3d55c6d284a96a9",
                 "shasum": ""
             },
             "require": {
@@ -13625,7 +13625,7 @@
             ],
             "support": {
                 "issues": "https://github.com/webonyx/graphql-php/issues",
-                "source": "https://github.com/webonyx/graphql-php/tree/v15.53.0"
+                "source": "https://github.com/webonyx/graphql-php/tree/v15.53.1"
             },
             "funding": [
                 {
@@ -13637,8 +13637,8 @@
                     "type": "open_collective"
                 }
             ],
-            "time": "2026-12-16T13:46:08+00:00",
-            "published-time": "2026-12-16T13:46:31+00:00"
+            "time": "2026-12-17T07:32:51+00:00",
+            "published-time": "2026-12-17T07:32:57+00:00"
         }
     ],
     "packages-dev": [

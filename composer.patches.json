@@ -1,5 +1,8 @@
 {
   "patches": {
+    "drupal/bulk_update_fields": {
+      "Issue #3577732 / MR !21: PHP 8.4 explicitly nullable parameters": "https://git.drupalcode.org/project/bulk_update_fields/-/commit/312233493c6209cb6c5e2218694250cbb8da1b5f.patch"
+    },
     "drupal/core": {
       "Issue #2544110: XSS attribute filtering is inconsistent and strips valid attributes": "./patches/2544110-11.5.x.patch",
       "Issue #2546212: Entity view/form mode formatter/widget settings have no translation UI": "./patches/2546212-11.5.x.patch"

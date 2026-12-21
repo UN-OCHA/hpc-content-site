@@ -1,0 +1,6 @@
+name: 'NCMS UI asset tests'
+type: module
+description: 'Isolated pages for frontend library regression tests.'
+package: Testing
+dependencies:
+  - ncms_ui:ncms_ui

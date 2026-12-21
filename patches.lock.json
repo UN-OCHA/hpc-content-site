@@ -1,6 +1,18 @@
 {
-    "_hash": "b0680f2a4d9ff0eb6d91f611b7a8b58439ff42ad6a2a7b40c5bc6ba1e4cfced7",
+    "_hash": "4c6486ce918a0fcc0024608efa99601068b85e606c63fd5cca001ef9a353f5c8",
     "patches": {
+        "drupal/bulk_update_fields": [
+            {
+                "package": "drupal/bulk_update_fields",
+                "description": "Issue #3577732 / MR !21: PHP 8.4 explicitly nullable parameters",
+                "url": "https://git.drupalcode.org/project/bulk_update_fields/-/commit/312233493c6209cb6c5e2218694250cbb8da1b5f.patch",
+                "sha256": "50c09703cbe91e2857c723d8c3551b574d5504453b430cb0c840ddae17726e26",
+                "depth": 1,
+                "extra": {
+                    "provenance": "patches-file:composer.patches.json"
+                }
+            }
+        ],
         "drupal/core": [
             {
                 "package": "drupal/core",
@@ -101,6 +113,18 @@
                 "description": "Issue #3564063: PHP 8.4 compatibility",
                 "url": "./patches/taxonomy_max_depth-3564063-mr4.patch",
                 "sha256": "729c3a4c31ebdfcad401d195273a5a0f87e9f9dc1e7d81f57e856e0da17f58a1",
+                "depth": 1,
+                "extra": {
+                    "provenance": "patches-file:composer.patches.json"
+                }
+            }
+        ],
+        "unocha/common_design": [
+            {
+                "package": "unocha/common_design",
+                "description": "Declare Drupal before dropdown behaviors",
+                "url": "./patches/common_design-dropdown-drupal-dependency.patch",
+                "sha256": "a4804277cfcfa0e531b4f3b72c6f63c58bd6581aac9519dbbeaa50b46b6c1bd0",
                 "depth": 1,
                 "extra": {
                     "provenance": "patches-file:composer.patches.json"

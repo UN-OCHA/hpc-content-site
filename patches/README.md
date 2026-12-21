@@ -3,6 +3,15 @@ Patches
 
 Patches for the Drupal core, libraries, modules and themes.
 
+Drupal theme patches
+--------------------
+
+- `common_design-dropdown-drupal-dependency.patch`: declares `core/drupal` for
+  Common Design's dropdown behavior. The user menu and site menu inherit this
+  dependency through `common_design/cd-dropdown`. This fixes loading order on
+  Drupal 11.5 without relying on core script weights. Applies to Common Design
+  9.7.0; remove when the base theme declares the dependency itself.
+
 
 Drupal core patches
 -------------------
@@ -29,6 +38,17 @@ affected package so Composer applies the patch to a clean copy. A no-op
 
 Drupal module patches
 ---------------------
+
+### Bulk Update Fields
+
+- [Issue #3577732](https://www.drupal.org/project/bulk_update_fields/issues/3577732),
+  [MR !21](https://git.drupalcode.org/project/bulk_update_fields/-/merge_requests/21),
+  pinned to commit `312233493c6209cb6c5e2218694250cbb8da1b5f`.
+
+  The immutable commit patch URL is declared in `composer.patches.json`, with
+  its SHA-256 checksum recorded in `patches.lock.json`. It explicitly marks the
+  entity/account parameters nullable and skips null entities in bulk selections.
+  Applies to 2.0.0-alpha8; remove when an installed release includes the fix.
 
 ###  layout_paragraphs
 

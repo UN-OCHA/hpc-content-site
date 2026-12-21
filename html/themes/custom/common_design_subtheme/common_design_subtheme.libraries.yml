@@ -167,6 +167,10 @@ gho-sub-article:
       components/gho-sub-article/gho-sub-article.css: {}
   js:
     components/gho-sub-article/gho-sub-article.js: {}
+  dependencies:
+    - core/jquery
+    - core/drupal
+    - core/once
 
 gho-embed:
   css:
@@ -191,6 +195,8 @@ gho-interactive-content:
       components/gho-interactive-content/gho-interactive-content.css: {}
   js:
     components/gho-interactive-content/gho-interactive-content.js: {}
+  dependencies:
+    - core/drupal
 
 gho-page-404:
   css:
